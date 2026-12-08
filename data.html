@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Inside the TOF Identity Spine: 16 deterministic data layers covering 98% of U.S. adults, three proprietary signal layers, and 47K+ in-market topics — refreshed daily.">
-<meta property="og:title" content="Data — Inside the TOF Identity Spine">
-<meta property="og:description" content="14 data layers. 98% U.S. adult coverage. Three proprietary signal layers across the full performance marketing funnel.">
+<meta name="description" content="The data behind TOF: one 16-layer identity graph with 98% U.S. coverage powering streaming-TV households, research audiences, Intent Signals Plus, customer-file activation, KCA, feeds and reactivation.">
+<meta property="og:title" content="Data — The identity graph under every TOF audience">
+<meta property="og:description" content="Streaming-TV households, research audiences, Intent Signals Plus and performance-marketing feeds on one identity graph. 98% U.S. coverage.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tof.io/data">
 <meta property="og:image" content="https://tof.io/og-image.png">
 <link rel="canonical" href="https://tof.io/data">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Data — Inside the TOF Identity Spine">
-<meta name="twitter:description" content="14 data layers. 98% U.S. adult coverage. Three proprietary signal layers, refreshed daily.">
+<meta name="twitter:title" content="Data — The identity graph under every TOF audience">
+<meta name="twitter:description" content="Streaming-TV households, research audiences, Intent Signals Plus and performance-marketing feeds on one identity graph. 98% U.S. coverage.">
 <meta name="twitter:image" content="https://tof.io/og-image.png">
 <title>Data — TOF</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -23,820 +23,235 @@
 <style>
   :root {
     --navy: #070F36;
-    --cream: #FFFFFF;
+    --deep: #040A24;
     --peri: #DDE3F1;
+    --cream: #FFFFFF;
     --coral: #FF7C7C;
     --paper: #FAFAFA;
     --graphite: #6E7180;
+    --space: #9DA2B3;
+    --steel: #BCBFCC;
     --f: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --mono: 'IBM Plex Mono', monospace;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: auto; }
-  body { font-family: var(--f); background: var(--navy); color: var(--cream); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.75; }
-
-  /* ── ANNOUNCEMENT BAR ── */
-  .ann-bar { position: relative; z-index: 101; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 11px 24px; background: #020611; border-bottom: 1px solid rgba(255,255,255,.06); text-decoration: none; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); transition: background .2s; }
-  .ann-bar:hover { background: #04081a; }
-  .ann-bar:hover .ann-arrow { transform: translateX(4px); }
-  .ann-badge { background: var(--peri); color: var(--navy); padding: 3px 8px; font-weight: 600; letter-spacing: .22em; font-size: 9px; border-radius: 1px; }
-  .ann-text { color: var(--peri); font-weight: 500; }
-  .ann-arrow { color: var(--coral); font-weight: 600; font-size: 13px; transition: transform .2s; }
-  .ann-text-mobile { display: none; }
-  @media (max-width: 700px) {
-    .ann-bar { padding: 10px 14px; gap: 10px; font-size: 10px; letter-spacing: .1em; }
-    .ann-text { display: none; }
-    .ann-text-mobile { display: inline; color: var(--peri); font-weight: 500; }
-  }
-
-  /* ── DATA HERO + FUNNEL (merged) ── */
-  .data-hero {
-    position: relative;
-    background: #040A24;
-    overflow: hidden;
-  }
-  .data-hero::before { content: ''; position: absolute; left: 48px; right: 48px; top: 64px; height: 1px; background: rgba(255,255,255,.08); z-index: 0; }
-  .data-hero::after { content: ''; position: absolute; left: 48px; right: 48px; bottom: 64px; height: 1px; background: rgba(255,255,255,.08); z-index: 0; }
-  .data-hero-inner {
-    min-height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 120px 48px 80px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-  .data-hero h1 {
-    font-family: var(--f);
-    font-size: clamp(48px, 6.5vw, 88px);
-    font-weight: 700;
-    line-height: 1.0;
-    letter-spacing: -.045em;
-    color: #FFFFFF;
-    text-transform: uppercase;
-    margin-bottom: 48px;
-  }
-  .data-hero .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--graphite);
-    letter-spacing: .26em;
-    text-transform: uppercase;
-    margin-bottom: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-weight: 500;
-  }
-  .data-hero .eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 28px;
-    height: 1px;
-    background: var(--graphite);
-  }
-  .proof-badge {
-    font-size: clamp(18px, 2.5vw, 24px);
-    font-weight: 600;
-    color: var(--cream);
-    letter-spacing: -.01em;
-    margin-bottom: 12px;
-  }
-  .proof-sub {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: #9DA2B3;
-    margin-bottom: 48px;
-  }
-  .funnel-stage, .arch-stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 1200px;
-    gap: 0;
-  }
-  .funnel-visual {
-    position: relative;
-    width: 100%;
-  }
-  /* ── ARCHITECTURE DIAGRAM ── */
-  .arch-diagram {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 0;
-    width: 100%;
-  }
-  .arch-block {
-    flex: 1;
-    border: 1px solid rgba(221,227,241,.18);
-    border-radius: 2px;
-    padding: 24px 16px 20px;
-    background: rgba(221,227,241,.02);
-    text-align: left;
-    cursor: pointer;
-    transition: border-color .3s, background .3s, transform .3s;
-    min-width: 0;
-  }
-  .arch-block:hover { border-color: var(--peri); background: rgba(221,227,241,.05); }
-  .arch-block.active { border-color: var(--cream); background: rgba(221,227,241,.06); }
-  .arch-block-new { position: relative; border-style: dashed; border-color: rgba(221,227,241,.32); }
-  .arch-block-new.active { border-style: solid; }
-  .arch-badge {
-    position: absolute;
-    top: -10px;
-    right: 16px;
-    font-family: var(--mono);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: .22em;
-    color: var(--navy);
-    background: var(--peri);
-    padding: 4px 10px;
-    text-transform: uppercase;
-  }
-  .arch-stage-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: var(--graphite);
-    margin-bottom: 24px;
-  }
-  .arch-block.active .arch-stage-tag { color: var(--peri); }
-  .arch-stat {
-    font-family: var(--f);
-    font-size: clamp(36px, 3.8vw, 56px);
-    font-weight: 700;
-    color: var(--cream);
-    letter-spacing: -.05em;
-    line-height: 0.92;
-    margin-bottom: 8px;
-  }
-  .arch-label {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: var(--cream);
-    margin-bottom: 12px;
-  }
-  .arch-sublabel {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--graphite);
-    line-height: 1.5;
-  }
-  .arch-connector {
-    flex-shrink: 0;
-    width: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .arch-line {
-    position: absolute;
-    left: 0; right: 0;
-    top: 50%;
-    height: 1px;
-    background: var(--peri);
-    opacity: .4;
-  }
-  .arch-arrow {
-    position: relative;
-    z-index: 1;
-    color: var(--peri);
-    font-size: 18px;
-    background: var(--navy);
-    padding: 0 8px;
-  }
-  @media (max-width: 900px) {
-    .arch-diagram { flex-direction: column; }
-    .arch-block { padding: 18px 14px; }
-    .arch-stage-tag { margin-bottom: 14px; font-size: 9px; }
-    .arch-stat { font-size: clamp(40px, 12vw, 60px); }
-    .arch-label { font-size: 11px; margin-bottom: 8px; }
-    .arch-sublabel { font-size: 9px; }
-    .arch-connector { width: 1px; height: 28px; }
-    .arch-line { left: 50%; right: auto; top: 0; bottom: 0; width: 1px; height: auto; transform: translateX(-50%); }
-    .arch-arrow { transform: rotate(90deg); padding: 6px 0; }
-  }
-  .funnel-detail {
-    text-align: center;
-    max-width: 560px;
-    will-change: opacity, transform;
-    margin-top: 32px;
-  }
-  .funnel-detail-num {
-    font-family: var(--f);
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: -.04em;
-    line-height: 1;
-    margin-bottom: 12px;
-    transition: color .4s;
-  }
-  .funnel-detail-name {
-    font-family: var(--f);
-    font-size: 24px;
-    font-weight: 700;
-    color: #FFFFFF;
-    letter-spacing: -.02em;
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-  .funnel-detail-stat {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: #9DA2B3;
-    letter-spacing: .06em;
-    margin-bottom: 14px;
-    text-transform: uppercase;
-  }
-  .funnel-detail-desc {
-    font-family: var(--f);
-    font-size: 16px;
-    color: #BCBFCC;
-    line-height: 1.8;
-  }
-  .tof-spine { color: var(--cream); font-weight: 600; font-style: normal; }
-  #layer1 .tof-spine { color: var(--navy); }
-  #layer3 .tof-spine { color: var(--navy); }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  .fade-up { opacity: 0; animation: fadeUp .7s ease forwards; }
-  .fade-up:nth-child(1) { animation-delay: .1s; }
-  .fade-up:nth-child(2) { animation-delay: .25s; }
-  .fade-up:nth-child(3) { animation-delay: .4s; }
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
-  .reveal-d1 { transition-delay: .1s; }
-  .reveal-d2 { transition-delay: .2s; }
-  .reveal-d3 { transition-delay: .3s; }
-
-  /* ── SECTION BASE ── */
-  .data-section {
-    padding: 100px 48px;
-    border-top: 1px solid rgba(221,227,241,.07);
-    position: relative;
-    overflow: hidden;
-  }
-  .data-section::after {
-    content: attr(data-layer-num);
-    position: absolute;
-    top: 50%;
-    right: -20px;
-    transform: translateY(-50%);
-    font-family: var(--f);
-    font-size: clamp(280px, 30vw, 420px);
-    font-weight: 700;
-    line-height: 1;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .data-section > * { position: relative; z-index: 1; }
-  #layer1::after { color: rgba(7,15,54,.06); }
-  #layer2::after { color: rgba(221,227,241,.04); }
-  #layer3::after { color: rgba(7,15,54,.06); }
-  .layer-mid { background: #0A1340; text-align: center; }
-  .layer-mid .section-eyebrow { justify-content: center; }
-  .layer-mid .section-h2 { margin-left: auto; margin-right: auto; }
-  .layer-mid .section-body { margin-left: auto; margin-right: auto; }
-  .layer-deep { background: #FFFFFF; }
-  #layer3 .section-eyebrow { color: var(--graphite); }
-  #layer3 .section-eyebrow::before { background: var(--graphite); }
-  #layer3 .section-h2 { color: var(--navy); }
-  #layer3 .section-body { color: var(--navy); }
-  .section-eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .section-eyebrow::before { content: ''; display: inline-block; width: 16px; height: 1px; }
-  .ey-peri  { color: #9DA2B3; }
-  .ey-peri::before  { background: var(--peri); }
-  .ey-blue  { color: #DDE3F1; }
-  .ey-blue::before  { background: #DDE3F1; }
-  .ey-coral { color: #BCBFCC; }
-  .ey-coral::before { background: rgba(221,227,241,.3); }
-  .ey-dim   { color: #9DA2B3; }
-  .ey-dim::before { background: rgba(221,227,241,.28); }
-  .section-h2 {
-    font-size: clamp(36px, 5vw, 56px);
-    font-weight: 700;
-    letter-spacing: -.03em;
-    line-height: 1.06;
-    color: var(--cream);
-    margin-bottom: 24px;
-    max-width: 800px;
-  }
-  .section-body {
-    font-size: 17px;
-    line-height: 1.85;
-    color: #DDE3F1;
-    max-width: 700px;
-    margin-bottom: 64px;
-  }
-
-  /* ── LAYER 1 CREAM SECTION ── */
-  #layer1 { background: var(--paper); text-align: center; border-top: 1px solid rgba(7,15,54,.08); border-bottom: 1px solid rgba(7,15,54,.08); }
-  #layer1 > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
-  #layer2 > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
-  #layer3 > * { max-width: 900px; margin-left: auto; margin-right: auto; }
-  #layer1 .section-eyebrow { color: var(--navy); justify-content: center; }
-  #layer1 .section-eyebrow::before { background: var(--navy); }
-  #layer1 .section-h2 { color: var(--navy); margin-left: auto; margin-right: auto; }
-  #layer1 .section-body { color: #6E7180; margin-left: auto; margin-right: auto; }
-
-  /* ── LAYER 1 STAT GRID ── */
-  .l1-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(7,15,54,.08);
-    margin-top: 48px;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .l1-stat {
-    background: var(--peri);
-    padding: 36px 28px;
-  }
-  .l1-num {
-    font-family: var(--f);
-    font-size: clamp(56px, 7vw, 96px);
-    font-weight: 700;
-    color: var(--navy);
-    letter-spacing: -.055em;
-    line-height: 0.95;
-    margin-bottom: 14px;
-  }
-  .l1-label {
-    font-size: 12px;
-    color: #9DA2B3;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    line-height: 1.4;
-  }
-
-  /* ── LAYER 2: LIVE FEED TICKER ── */
-  .l2-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    margin-bottom: 48px;
-  }
-  .l2-stat-num {
-    font-family: var(--f);
-    font-size: clamp(72px, 8vw, 120px);
-    font-weight: 700;
-    color: var(--cream);
-    letter-spacing: -.055em;
-    line-height: 0.95;
-  }
-  .l2-stat-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: #9DA2B3;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    margin-top: 8px;
-  }
-  .l2-ticker-wrap {
-    position: relative;
-    height: 200px;
-    overflow: hidden;
-    border: 1px solid rgba(221,227,241,.06);
-    border-radius: 2px;
-    background: rgba(221,227,241,.02);
-    max-width: 500px;
-    margin: 0 auto;
-  }
-  .l2-ticker-wrap::before,
-  .l2-ticker-wrap::after {
-    content: '';
-    position: absolute;
-    left: 0; right: 0;
-    height: 64px;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .l2-ticker-wrap::before { top: 0; background: linear-gradient(to bottom, #070F36, transparent); }
-  .l2-ticker-wrap::after { bottom: 0; background: linear-gradient(to top, #070F36, transparent); }
-  .l2-ticker {
-    display: flex;
-    flex-direction: column;
-    animation: tickerScroll 20s linear infinite;
-  }
-  @keyframes tickerScroll {
-    from { transform: translateY(0); }
-    to { transform: translateY(-50%); }
-  }
-  .l2-ticker-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 24px;
-    border-bottom: 1px solid rgba(221,227,241,.04);
-    white-space: nowrap;
-  }
-  .l2-pulse {
-    width: 6px; height: 6px;
-    border-radius: 0;
-    background: var(--peri);
-    flex-shrink: 0;
-  }
-  .l2-feed-name {
-    font-size: 17px;
-    font-weight: 500;
-    color: #DDE3F1;
-  }
-  .l2-feed-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: #6E7180;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    margin-left: auto;
-  }
-  .l2-custom {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 24px auto 0;
-    padding: 16px 24px;
-    max-width: 500px;
-    border: 1px dashed rgba(221,227,241,.12);
-    border-radius: 2px;
-    font-size: 13px;
-    color: #9DA2B3;
-    transition: border-color .3s, color .3s;
-  }
-  .l2-custom:hover { border-color: rgba(221,227,241,.3); color: #DDE3F1; }
-  .l2-custom a { color: var(--peri); text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(221,227,241,.3); }
-
-  /* ── LAYER 3: PHONE RESPONDER ── */
-  #layer3 { text-align: center; }
-  #layer3 .section-eyebrow { justify-content: center; }
-  #layer3 .section-h2 { margin-left: auto; margin-right: auto; }
-  #layer3 .section-body { margin-left: auto; margin-right: auto; }
-  .l3-stat-block { margin: 64px 0 48px; }
-  .l3-big-stat {
-    font-family: var(--f);
-    font-size: clamp(80px, 12vw, 140px);
-    font-weight: 700;
-    color: var(--navy);
-    letter-spacing: -.05em;
-    line-height: .85;
-    margin-bottom: 16px;
-  }
-  .l3-big-label {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--navy);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-  .verticals-wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 700px; margin: 0 auto; }
-  .vpill {
-    font-size: 13px;
-    color: var(--navy);
-    padding: 11px 20px;
-    border-radius: 4px;
-    border: 1px solid rgba(7,15,54,.15);
-    background: rgba(7,15,54,.03);
-    transition: all .25s;
-    line-height: 1;
-    cursor: default;
-  }
-  .vpill:hover { border-color: rgba(7,15,54,.2); color: var(--navy); background: rgba(7,15,54,.04); }
-  .vpill.more {
-    border-style: dashed;
-    color: #6E7180;
-    border-color: rgba(7,15,54,.08);
-    background: transparent;
-  }
-  .l3-close {
-    margin-top: 80px;
-    padding-top: 56px;
-    border-top: 1px solid rgba(7,15,54,.08);
-    text-align: center;
-  }
-  .l3-exclusive-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--graphite);
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .l3-exclusive-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 0;
-    background: var(--navy);
-  }
-  .l3-close-headline {
-    font-size: clamp(24px, 3vw, 36px);
-    font-weight: 700;
-    color: var(--navy);
-    letter-spacing: -.02em;
-    line-height: 1.15;
-    margin-bottom: 16px;
-  }
-  .l3-close-sub {
-    font-size: 16px;
-    color: var(--navy);
-    line-height: 1.7;
-    max-width: 520px;
-    margin: 0 auto 32px;
-  }
+  body { font-family: var(--f); background: var(--navy); color: var(--cream); -webkit-font-smoothing: antialiased; }
 
 
-  /* ── CTA ── */
-  .cta-section { padding: 120px 48px; border-top: 1px solid rgba(221,227,241,.06); text-align: center; background: #040A24; }
-  .cta-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--graphite); letter-spacing: .22em; text-transform: uppercase; margin-bottom: 28px; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 500; }
-  .cta-eyebrow::before, .cta-eyebrow::after { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--graphite); }
-  .cta-h2 { font-size: clamp(44px, 5vw, 64px); font-weight: 700; letter-spacing: -.03em; line-height: 1.06; color: var(--cream); margin-bottom: 20px; }
-  .cta-body { font-size: 17px; line-height: 1.75; color: #BCBFCC; max-width: 520px; margin: 0 auto 44px; }
-  .cta-section .tof-spine { color: var(--cream); }
-  .btn-coral { font-size: 14px; font-weight: 600; padding: 18px 56px; border-radius: 2px; background: var(--coral); color: var(--navy); text-decoration: none; transition: opacity .2s; letter-spacing: .04em; display: inline-block; text-transform: uppercase; }
-  .btn-coral { transition: background .15s, color .15s !important; }
-  .btn-coral:hover { background: var(--navy); color: var(--coral); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 1024px) {
-    .l1-grid { grid-template-columns: repeat(2, 1fr); }
-    .l1-stat { padding: 24px 20px; }
-    .l2-header { gap: 20px; }
-    .l2-ticker-wrap { height: 220px; }
-    .l3-big-stat { font-size: 72px; }
-    .l3-close-headline { font-size: 22px; }
-  }
-  @media (max-width: 900px) {
-    .funnel-progress { display: flex; position: static; flex-direction: row; gap: 12px; justify-content: center; margin-top: 20px; opacity: 1; }
-
-    /* Calmer grain on mobile — high-DPI screens read it denser */
-    body::after { opacity: 0.012; background-size: 240px 240px; animation: none; }
-
-    /* Hero + Funnel */
-    .data-hero-inner { padding: 80px 16px; }
-    .data-hero h1 { font-size: clamp(26px, 7vw, 38px); margin-bottom: 28px; line-height: 1.04; letter-spacing: -.025em; word-spacing: .04em; }
-    .proof-badge { font-size: 14px; }
-    .proof-sub { font-size: 10px; }
-    .data-section::after { font-size: clamp(72px, 28vw, 180px); right: -6px; opacity: .035; }
-    .funnel-stage { max-width: 100%; }
-    .funnel-detail { max-width: 100%; }
-    .funnel-detail-num { font-size: 32px; }
-    .funnel-detail-name { font-size: 20px; }
-    .funnel-detail-stat { font-size: 10px; }
-    .funnel-detail-desc { font-size: 14px; }
-
-    /* Sections */
-    .data-section { padding: 80px 20px; }
-    .section-h2 { font-size: clamp(28px, 8vw, 40px); }
-    .section-body { font-size: 15px; margin-bottom: 40px; }
-
-    /* Layer 1 */
-    .l1-grid { grid-template-columns: repeat(2, 1fr); }
-    .l1-stat { padding: 24px 20px; }
-    .l1-num { font-size: 32px; }
-
-    /* Layer 2 */
-    .l2-header { gap: 20px; }
-    .l2-stat-num { font-size: 48px; }
-    .l2-ticker-wrap { height: 220px; }
-    .l2-feed-name { font-size: 15px; }
-
-    /* Layer 3 */
-    .l3-big-stat { font-size: 72px; }
-    .l3-close-headline { font-size: 22px; }
-    .verticals-wrap { gap: 6px; }
-    .vpill { font-size: 12px; padding: 9px 16px; }
-
-
-
-    /* CTA */
-    .cta-section { padding: 80px 20px; }
-    .cta-h2 { font-size: clamp(28px, 8vw, 44px); }
-    .btn-coral { width: 100%; text-align: center; }
-
-  }
-
-  /* ── NAV (from index.html) ── */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: #070F36;
-    border-bottom: none;
-    height: 64px;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 48px;
-    box-shadow: none; border-bottom: 1px solid rgba(221,227,241,.1) !important;
-  }
-  nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 64px; background: linear-gradient(to top, rgba(7,15,54,0), #070F36); pointer-events: none; z-index: 99; }
+  /* ── NAV ── */
+  nav { position: sticky; top: 0; z-index: 100; background: #070F36; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; box-shadow: none; border-bottom: 1px solid rgba(221,227,241,.1); }
   .nav-logo img { height: 48px; width: auto; display: block; }
   .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a { font-size: 13px; color: var(--cream); text-decoration: none; letter-spacing: .12em; transition: color .2s, border-color .2s; font-weight: 500; padding-bottom: 4px; border-bottom: 2px solid transparent; text-transform: uppercase; }
-  @media (max-width: 1100px) { .nav-links { gap: 20px; } .nav-links a { letter-spacing: .06em; white-space: nowrap; } }
   .nav-links a:hover { color: var(--coral); border-bottom-color: var(--coral); }
   .nav-links a.active, .nav-links a[style] { border-bottom-color: var(--peri) !important; }
-  .nav-cta { font-size: 13px; font-weight: 600; padding: 12px 28px; border-radius: 2px; background: var(--coral); color: var(--navy); text-decoration: none; transition: opacity .2s; letter-spacing: .04em; margin-left: 16px; text-transform: uppercase; }
-  .nav-cta { transition: background .15s, color .15s !important; }
+  .nav-cta { font-size: 13px; font-weight: 600; padding: 12px 28px; border-radius: 2px; background: var(--coral); color: var(--navy); text-decoration: none; letter-spacing: .04em; margin-left: 16px; text-transform: uppercase; transition: background .15s, color .15s; }
   .nav-cta:hover { background: var(--navy); color: var(--coral); }
-
-  /* ── HAMBURGER ── */
   .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; z-index: 101; }
-  .hamburger span { display: block; width: 22px; height: 1.5px; background: rgba(252,248,240,.8); transition: all .3s ease; }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: #FCF8F0; transition: all .3s ease; }
   .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
   .hamburger.open span:nth-child(2) { opacity: 0; }
   .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-  .mobile-nav-overlay {
-    position: fixed; inset: 0; z-index: 99;
-    background: rgba(7,15,54,.97);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
-    opacity: 0; pointer-events: none; transition: opacity .4s ease;
-  }
+  .mobile-nav-overlay { position: fixed; inset: 0; z-index: 99; background: #070F36; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
   .mobile-nav-overlay.open { opacity: 1; pointer-events: auto; }
-  .mobile-nav-overlay a { font-size: clamp(28px, 5vw, 40px); font-weight: 600; color: var(--cream); text-decoration: none; letter-spacing: -.02em; opacity: 0; transform: translateY(20px); }
+  .mobile-nav-overlay a { font-size: clamp(28px, 5vw, 40px); font-weight: 600; color: var(--cream); text-decoration: none; letter-spacing: -.02em; }
   .mobile-nav-overlay a:hover { color: var(--coral); }
-  .mobile-nav-overlay .mobile-cta { margin-top: 24px; font-size: 13px; font-weight: 600; padding: 14px 36px; border-radius: 4px; background: var(--coral); color: var(--navy); opacity: 0; transform: translateY(20px); }
-  @media (max-width: 900px) { nav { padding: 0 20px; height: 56px; }
-    .nav-links, .nav-cta { display: none; } .hamburger { display: flex; }
-    /* Spine visual: stack to single column, hide center dots and vertical line */
-    .spine-visual > div:first-child { display: none; }
-    .spine-visual > div { grid-template-columns: 1fr !important; gap: 8px !important; }
-    .spine-visual > div > div[style*="border-radius: 50%"] { display: none; }
-    .spine-visual > div > div { text-align: center !important; }
-    /* Bridge + spine section mobile padding */
-    .bridge-section { padding: 40px 20px 0 !important; }
-    .spine-section { padding: 60px 20px 80px !important; }
-  }
+  .mobile-nav-overlay .mobile-cta { margin-top: 24px; font-size: 13px; font-weight: 600; padding: 14px 36px; border-radius: 4px; background: var(--coral); color: var(--navy); }
 
-  /* ── FOOTER (from index.html) ── */
-  footer { padding: 22px 48px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(7,15,54,.08); flex-wrap: wrap; gap: 16px; position: relative; overflow: hidden; z-index: 101; }
-  footer > *:not(svg) { position: relative; z-index: 1; }
-  .footer-logo img { height: 13px; width: auto; opacity: 1; }
+  /* ── HERO (centered) ── */
+  .hero { background: var(--deep); padding: 140px 48px 88px; text-align: center; }
+  .hero-content { max-width: 980px; margin: 0 auto; }
+  .eyebrow { font-family: var(--mono); font-size: 10px; color: var(--space); letter-spacing: .22em; text-transform: uppercase; margin-bottom: 32px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--graphite); }
+  .hero h1 { font-size: clamp(44px, 5.6vw, 76px); font-weight: 700; line-height: 0.98; letter-spacing: -.04em; color: var(--cream); margin-bottom: 28px; text-transform: uppercase; }
+  .hero-sub { font-size: 17px; line-height: 1.7; color: var(--peri); max-width: 620px; margin: 0 auto 40px; }
+  .btn-primary { display: inline-block; font-size: 14px; font-weight: 600; padding: 18px 52px; border-radius: 2px; background: var(--coral); color: var(--navy); text-decoration: none; letter-spacing: .04em; text-transform: uppercase; transition: background .15s, color .15s; }
+  .btn-primary:hover { background: var(--navy); color: var(--coral); }
+
+  /* ── STATS BAR (centered) ── */
+  .stats-bar { display: flex; justify-content: center; gap: 88px; padding: 48px; background: var(--navy); border-top: 1px solid rgba(221,227,241,.06); border-bottom: 1px solid rgba(221,227,241,.06); flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: clamp(40px, 5vw, 64px); font-weight: 700; color: var(--cream); letter-spacing: -.045em; line-height: 0.95; }
+  .stat-label { font-family: var(--mono); font-size: 10px; color: var(--space); letter-spacing: .1em; text-transform: uppercase; margin-top: 10px; }
+
+  /* ── ZIGZAG SECTIONS ── */
+  .zz { padding: 100px 48px; background: var(--navy); border-top: 1px solid rgba(221,227,241,.06); }
+  .zz.alt { background: var(--deep); }
+  .zz-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 104px; max-width: 1180px; margin: 0 auto; align-items: start; }
+  .zz-head { position: sticky; top: 120px; }
+  .zz.flip .zz-layout { grid-template-columns: 1.4fr 1fr; }
+  .zz.flip .zz-head { order: 2; }
+  .zz.flip .zz-body { order: 1; }
+  .sec-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: var(--graphite); }
+  .sec-eyebrow::before { content: ''; display: inline-block; width: 16px; height: 1px; background: var(--graphite); }
+  .sec-h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; color: var(--cream); }
+  .zz-head p:not(.sec-eyebrow):not(.head-link) { font-size: 16px; color: var(--steel); margin-top: 16px; line-height: 1.7; max-width: 380px; }
+
+  /* ── FEED CARDS ── */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .feed-card { padding: 28px 24px; border: 1px solid rgba(255,255,255,.12); background: #0A1340; transition: border-color .3s, transform .3s; }
+  .feed-card:hover { border-color: rgba(255,255,255,.35); transform: translateY(-3px); }
+  .feed-tag { font-family: var(--mono); font-size: 10px; color: var(--coral); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; display: inline-block; font-weight: 500; }
+  .feed-card h3 { font-size: 18px; font-weight: 700; color: var(--cream); margin-bottom: 8px; letter-spacing: -.01em; line-height: 1.3; }
+  .feed-card p:not(.feed-tag):not(.card-meta) { font-size: 14px; color: var(--steel); line-height: 1.7; }
+  .card-meta { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--space) !important; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(221,227,241,.08); line-height: 1.6 !important; text-transform: uppercase; }
+
+  /* ── STEPS (centered) ── */
+  .steps-section { padding: 100px 48px; background: var(--deep); text-align: center; border-top: 1px solid rgba(221,227,241,.06); }
+  .steps-section .sec-eyebrow { justify-content: center; }
+  .steps-section .sec-h2 { max-width: 720px; margin: 0 auto 16px; }
+  .steps-intro { font-size: 16px; color: var(--steel); max-width: 520px; margin: 0 auto 56px; line-height: 1.7; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1180px; margin: 0 auto; text-align: left; }
+  .step { padding: 32px 28px; border: 1px solid rgba(255,255,255,.12); background: var(--navy); }
+  .step-num { font-family: var(--mono); font-size: 10px; color: var(--coral); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 20px; font-weight: 500; }
+  .step h3 { font-size: 20px; font-weight: 700; color: var(--cream); margin-bottom: 10px; letter-spacing: -.01em; line-height: 1.25; }
+  .step p:not(.step-num) { font-size: 14px; color: var(--steel); line-height: 1.7; }
+  .steps-note { font-family: var(--mono); font-size: 10px; color: var(--space); letter-spacing: .12em; text-transform: uppercase; margin-top: 32px; }
+
+  /* ── TRUST STRIP (centered) ── */
+  .trust { padding: 56px 48px; background: var(--navy); border-top: 1px solid rgba(221,227,241,.06); text-align: center; }
+  .trust-inner { max-width: 820px; margin: 0 auto; }
+  .trust-line { font-size: clamp(18px, 2.2vw, 22px); font-weight: 600; color: var(--cream); margin-bottom: 10px; letter-spacing: -.01em; }
+  .trust-sub { font-size: 15px; color: var(--steel); line-height: 1.7; margin-bottom: 20px; }
+  .text-link { font-size: 14px; font-weight: 600; color: var(--peri); text-decoration: none; border-bottom: 1px solid var(--graphite); padding-bottom: 2px; transition: border-color .2s; }
+  .text-link:hover { border-bottom-color: var(--peri); }
+
+  /* ── CTA BAND (centered) ── */
+  .cta-section { background: var(--deep); text-align: center; padding: 120px 48px; border-top: 1px solid rgba(221,227,241,.06); }
+  .cta-section .sec-eyebrow { justify-content: center; }
+  .cta-section .sec-h2 { margin: 0 auto 20px; max-width: 720px; }
+  .cta-sub { font-size: 16px; color: var(--steel); max-width: 480px; margin: 0 auto 40px; line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer { padding: 22px 48px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(7,15,54,.08); flex-wrap: wrap; gap: 16px; position: relative; z-index: 101; }
+  .footer-logo img { height: 13px; width: auto; }
   .footer-links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
-  .footer-links a { font-size: 11px; color: #9DA2B3; text-decoration: none; transition: color .2s; }
-  .footer-links a:hover { color: #6E7180; }
-  .footer-right { font-size: 11px; color: #9DA2B3; }
-  @media (max-width: 900px) {
-    footer { padding: 20px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
-  }
+  .footer-links a { font-size: 11px; color: var(--space); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--graphite); }
+  .footer-right { font-size: 11px; color: var(--space); }
 
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
 
-  /* ── GRAIN TEXTURE ── */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: -200%;
-    width: 400%;
-    height: 400%;
-    pointer-events: none;
-    z-index: 99997;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-    animation: grain 0.8s steps(1) infinite;
-  }
-  @keyframes grain {
-    0%  { transform: translate(0, 0); }
-    10% { transform: translate(-2%, -3%); }
-    20% { transform: translate(3%, 1%); }
-    30% { transform: translate(-1%, 4%); }
-    40% { transform: translate(4%, -2%); }
-    50% { transform: translate(-3%, 3%); }
-    60% { transform: translate(2%, -4%); }
-    70% { transform: translate(-4%, 1%); }
-    80% { transform: translate(1%, 3%); }
-    90% { transform: translate(3%, -1%); }
-    100%{ transform: translate(-2%, 2%); }
-  }
+  /* ── GRAIN ── */
+  body::after { content: ''; position: fixed; inset: -200%; width: 400%; height: 400%; pointer-events: none; z-index: 99997; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 180px 180px; animation: grain 0.8s steps(1) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 10%{transform:translate(-2%,-3%)} 20%{transform:translate(3%,1%)} 30%{transform:translate(-1%,4%)} 40%{transform:translate(4%,-2%)} 50%{transform:translate(-3%,3%)} 60%{transform:translate(2%,-4%)} 70%{transform:translate(-4%,1%)} 80%{transform:translate(1%,3%)} 90%{transform:translate(3%,-1%)} 100%{transform:translate(-2%,2%)} }
 
+  /* ── REVEAL (only hides content once JS has confirmed it can show it again) ── */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  .js .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } body::after { animation: none; } }
 
-
-
-  /* ── SVG FUNNEL ── */
-  .funnel-svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-  .funnel-layer {
-    transition: fill .5s ease, opacity .5s ease;
-    cursor: pointer;
-  }
-  .funnel-layer:not(.active) {
-    opacity: .2;
-  }
-  .funnel-layer.active {
-    opacity: 1;
-  }
-  .funnel-layer-stroke {
-    fill: none; stroke-width: 1.5; opacity: 0; transition: opacity .5s;
-  }
-  .funnel-layer-stroke.active { opacity: 1; }
-  .funnel-layer-stroke[data-layer="0"] { stroke: #DDE3F1; }
-  .funnel-layer-stroke[data-layer="1"] { stroke: #DDE3F1; }
-  .funnel-layer-stroke[data-layer="2"] { stroke: #DDE3F1; }
-  .funnel-label {
-    font-family: var(--mono);
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: .22em;
-    fill: rgba(221,227,241,.18);
-    transition: fill .4s;
-    pointer-events: none;
-  }
-  .funnel-label.active {
-    fill: rgba(252,248,240,.9);
-  }
-  .funnel-progress {
-    position: fixed;
-    right: 32px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    align-items: center;
-    z-index: 50;
-    opacity: 0;
-    transition: opacity .4s;
-  }
-  .funnel-progress.visible { opacity: 1; }
-  .funnel-dot {
-    width: 8px; height: 8px;
-    border-radius: 0;
-    border: 1px solid rgba(221,227,241,.3);
-    background: transparent;
-    transition: all .4s;
-  }
-  .funnel-dot.active { border-color: var(--peri); background: var(--peri); }
-  .funnel-connector {
-    width: 1px; height: 24px;
-    background: linear-gradient(to bottom, rgba(221,227,241,.15), transparent);
-    margin: 0 auto;
-  }
-
-  /* ── SLIDE-IN FORM PANEL ── */
+  /* ── SLIDE-IN FORM ── */
   .form-panel-overlay { position: fixed; inset: 0; background: rgba(4,10,36,.6); z-index: 9998; opacity: 0; pointer-events: none; transition: opacity .35s; }
   .form-panel-overlay.open { opacity: 1; pointer-events: auto; }
   .form-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 460px; max-width: 90vw; background: #070F36; z-index: 9999; transform: translateX(100%); transition: transform .45s cubic-bezier(.4,0,.2,1); padding: 48px 36px; overflow-y: auto; display: flex; flex-direction: column; }
   .form-panel.open { transform: translateX(0); }
-  .form-panel-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #9DA2B3; font-size: 24px; cursor: pointer; transition: color .2s; line-height: 1; padding: 4px; }
+  .form-panel-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--space); font-size: 24px; cursor: pointer; line-height: 1; padding: 4px; }
   .form-panel-close:hover { color: var(--cream); }
   .form-panel h3 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; color: var(--cream); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
-  .form-panel .panel-sub { font-size: 14px; color: #9DA2B3; line-height: 1.65; margin-bottom: 32px; }
+  .form-panel .panel-sub { font-size: 14px; color: var(--space); line-height: 1.65; margin-bottom: 32px; }
   .form-panel .form { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-  .form-panel .form input { background: rgba(221,227,241,.05); border: 1px solid rgba(221,227,241,.15); border-radius: 4px; padding: 12px 16px; font-size: 14px; color: var(--cream); font-family: var(--f); outline: none; transition: border-color .2s; width: 100%; }
-  .form-panel .form input::placeholder { color: rgba(252,248,240,.35); }
-  .form-panel .form input:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255,124,124,.12); }
+  .form-panel .form input { background: #0A1340; border: 1px solid rgba(221,227,241,.15); border-radius: 4px; padding: 12px 16px; font-size: 16px; color: var(--cream); font-family: var(--f); outline: none; transition: border-color .2s; width: 100%; }
+  .form-panel .form input::placeholder { color: var(--graphite); }
+  .form-panel .form input:focus { border-color: var(--coral); }
   .form-panel .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .form-panel .form-submit { background: var(--coral); color: var(--navy); border: none; border-radius: 4px; padding: 13px 28px; font-size: 13px; font-weight: 500; font-family: var(--f); cursor: pointer; transition: opacity .2s; width: 100%; text-align: center; }
-  .form-panel .form-submit:hover { opacity: .88; }
-  .form-panel .panel-trust { font-family: var(--mono); font-size: 9px; color: #6E7180; letter-spacing: .08em; text-transform: uppercase; margin-top: 24px; text-align: center; }
+  .form-panel .form-submit { background: var(--coral); color: var(--navy); border: none; border-radius: 4px; padding: 13px 28px; font-size: 13px; font-weight: 600; font-family: var(--f); cursor: pointer; width: 100%; text-align: center; text-transform: uppercase; letter-spacing: .04em; }
+  .form-panel .form-note { font-family: var(--mono); font-size: 10px; color: var(--graphite); letter-spacing: .06em; margin-top: 10px; text-align: center; }
 
-  /* ── WATERMARKS ── */
+
+  /* ── SHARED FROM INDEX (cta row, head link, data grid, pills, spec list) ── */
+  .cta-row { display: flex; gap: 32px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .head-link { margin-top: 28px; }
+  .data-section { padding: 100px 48px; background: var(--navy); border-top: 1px solid rgba(221,227,241,.06); text-align: center; }
+  .data-section .sec-eyebrow { justify-content: center; }
+  .data-section .sec-h2 { max-width: 720px; margin: 0 auto 16px; }
+  .data-intro { font-size: 16px; color: var(--steel); max-width: 520px; margin: 0 auto 56px; line-height: 1.7; }
+  .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(221,227,241,.12); border: 1px solid rgba(221,227,241,.12); max-width: 1180px; margin: 0 auto; text-align: left; }
+  .data-stat { background: var(--navy); padding: 44px 32px; }
+  .data-stat-num { font-size: clamp(48px, 6vw, 88px); font-weight: 700; color: var(--cream); letter-spacing: -.05em; line-height: 0.92; margin-bottom: 16px; }
+  .data-stat-label { font-family: var(--mono); font-size: 10px; color: var(--space); line-height: 1.6; letter-spacing: .12em; text-transform: uppercase; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); padding: 10px 16px; border: 1px solid rgba(255,255,255,.2); font-weight: 500; transition: border-color .25s; }
+  .pill:hover { border-color: var(--peri); }
+  .pill-group + .pill-group { margin-top: 36px; }
+  .pill-group-label { font-family: var(--mono); font-size: 10px; color: var(--space); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  .close-section { background: var(--deep); padding: 110px 48px 100px; border-top: 1px solid rgba(221,227,241,.06); }
+  .close-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; align-items: start; }
+  .close-left { max-width: 480px; }
+  .close-h { font-size: clamp(36px, 4.5vw, 56px); font-weight: 700; letter-spacing: -.035em; color: var(--cream); line-height: 1.02; text-transform: uppercase; margin-bottom: 24px; }
+  .close-body { font-size: 16px; line-height: 1.7; color: var(--peri); }
+  .close-cta { margin-top: 40px; }
+  .close-mail { margin-top: 24px; font-family: var(--mono); font-size: 11px; color: var(--space); letter-spacing: .08em; }
+  .close-mail a { color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--graphite); }
+  .spec-list { list-style: none; border-top: 1px solid rgba(255,255,255,.1); }
+  .spec-list li { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .spec-key { color: var(--space); font-weight: 500; }
+  .spec-val { color: var(--cream); font-weight: 500; }
+  .feed-card a.text-link { font-size: 13px; }
+  .card-link { margin-top: 14px; }
+  @media (max-width: 900px) {
+    .cta-row { flex-direction: column; gap: 22px; }
+    .data-section { padding: 64px 20px; }
+    .data-intro { margin-bottom: 36px; }
+    .data-grid { grid-template-columns: repeat(2, 1fr); }
+    .data-stat { padding: 24px 18px; }
+    .data-stat-num { font-size: clamp(32px, 9vw, 48px); letter-spacing: -.04em; margin-bottom: 10px; }
+    .data-stat-label { font-size: 9px; letter-spacing: .1em; }
+    .pill { font-size: 10px; padding: 9px 12px; letter-spacing: .1em; }
+    .close-section { padding: 72px 20px 64px; }
+    .close-grid { grid-template-columns: 1fr; gap: 48px; }
+    .close-h { font-size: clamp(28px, 8vw, 42px); }
+    .close-cta .btn-primary { width: 100%; text-align: center; }
+    .spec-list li { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .nav-links { gap: 20px; }
+    .nav-links a { letter-spacing: .06em; white-space: nowrap; }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; height: 56px; }
+    .nav-logo img { height: 36px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    body::after { opacity: 0.012; background-size: 240px 240px; animation: none; }
+    .hero { padding: 96px 16px 56px; }
+    .eyebrow { font-size: 10px; margin-bottom: 22px; letter-spacing: .14em; }
+    .hero h1 { font-size: clamp(28px, 7.5vw, 40px); margin-bottom: 22px; line-height: 1.04; letter-spacing: -.025em; word-spacing: .04em; }
+    .hero-sub { font-size: 15px; line-height: 1.6; margin: 0 auto 28px; }
+    .btn-primary { font-size: 13px; padding: 14px 36px; }
+    .stats-bar { gap: 28px 40px; padding: 32px 20px; }
+    .stat-num { font-size: 32px; }
+    .zz { padding: 64px 20px; }
+    .zz-layout, .zz.flip .zz-layout { grid-template-columns: 1fr; gap: 36px; }
+    .zz-head { position: static; }
+    .zz.flip .zz-head, .zz.flip .zz-body { order: 0; }
+    .feed-card { padding: 20px 18px; }
+    .feed-card h3 { font-size: 16px; }
+    .feed-card p:not(.feed-tag):not(.card-meta) { font-size: 13px; }
+    .steps-section { padding: 64px 20px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { padding: 24px 20px; }
+    .trust { padding: 48px 20px; }
+    .cta-section { padding: 80px 20px; }
+    .cta-section .btn-primary { width: 100%; text-align: center; }
+    footer { padding: 20px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-links { gap: 12px 18px; }
+    .form-panel .form-row { grid-template-columns: 1fr; }
+  }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Data — TOF","url":"https://tof.io/data","description":"Three proprietary signal layers across the full performance marketing funnel. Built on the TOF Identity Spine.","isPartOf":{"@type":"WebSite","name":"TOF","url":"https://tof.io"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Data — TOF","url":"https://tof.io/data","description":"The identity graph behind TOF audiences and feeds. 98% U.S. coverage.","isPartOf":{"@type":"WebSite","name":"TOF","url":"https://tof.io"}}
 </script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+
 <a href="#main-content" class="sr-only" style="position:absolute;top:-100px;left:0;background:var(--coral);color:var(--navy);padding:8px 16px;z-index:99999;font-size:14px;text-decoration:none;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Skip to content</a>
 
-<!-- ANNOUNCEMENT BAR -->
-<a href="/tdtm" class="ann-bar">
-  <span class="ann-badge">NEW</span>
-  <span class="ann-text">[TDTM] · TALK DATA TO ME · COMING SOON</span>
-  <span class="ann-text-mobile">[TDTM] · COMING SOON</span>
-  <span class="ann-arrow">→</span>
-</a>
 
 <!-- NAV -->
 <nav>
@@ -866,269 +281,275 @@
   <a href="#" class="mobile-cta" data-open-form>Talk to us</a>
 </div>
 
-<!-- DATA HERO + FUNNEL -->
-<section class="data-hero" id="main-content">
-  <div class="data-hero-inner">
-    <p class="eyebrow">TOF / DATA ARCHITECTURE</p>
-    <h1>Identity infrastructure. <br>End to end.</h1>
-    <p style="font-family:var(--mono); font-size:12px; color:var(--graphite); letter-spacing:.18em; text-transform:uppercase; margin-top:24px; font-weight:500;">SOURCES &rsaquo; SPINE &rsaquo; PRODUCT &rsaquo; ACTIVATION &rsaquo; INTERFACE</p>
-
-    <div class="arch-stage" style="margin-top:56px;">
-      <div class="arch-diagram">
-        <div class="arch-block funnel-layer active" data-layer="0">
-          <p class="arch-stage-tag">01 / INGEST</p>
-          <p class="arch-stat">70+</p>
-          <p class="arch-label">SOURCES</p>
-          <p class="arch-sublabel">PRIMARY DATA INPUTS</p>
-        </div>
-        <div class="arch-connector"><span class="arch-line"></span><span class="arch-arrow">&rsaquo;</span></div>
-        <div class="arch-block funnel-layer" data-layer="1">
-          <p class="arch-stage-tag">02 / RESOLVE</p>
-          <p class="arch-stat">16</p>
-          <p class="arch-label">LAYERS</p>
-          <p class="arch-sublabel">TOF IDENTITY SPINE</p>
-        </div>
-        <div class="arch-connector"><span class="arch-line"></span><span class="arch-arrow">&rsaquo;</span></div>
-        <div class="arch-block funnel-layer" data-layer="2">
-          <p class="arch-stage-tag">03 / PRODUCT</p>
-          <p class="arch-stat">4</p>
-          <p class="arch-label">DATA PRODUCTS</p>
-          <p class="arch-sublabel">PHONE RESPONDER &middot; KCA &middot; B2C &middot; B2B</p>
-        </div>
-        <div class="arch-connector"><span class="arch-line"></span><span class="arch-arrow">&rsaquo;</span></div>
-        <div class="arch-block funnel-layer" data-layer="3">
-          <p class="arch-stage-tag">04 / ACTIVATE</p>
-          <p class="arch-stat">&infin;</p>
-          <p class="arch-label">CHANNELS</p>
-          <p class="arch-sublabel">DSPs &middot; WALLED GARDENS &middot; API</p>
-        </div>
-        <div class="arch-connector"><span class="arch-line"></span><span class="arch-arrow">&rsaquo;</span></div>
-        <div class="arch-block arch-block-new funnel-layer" data-layer="4">
-          <span class="arch-badge">NEW</span>
-          <p class="arch-stage-tag">05 / INTERACT</p>
-          <p class="arch-stat">AI</p>
-          <p class="arch-label">TDTM</p>
-          <p class="arch-sublabel">TALK DATA TO ME &middot; PREVIEW</p>
-        </div>
-      </div>
-
-      <div class="funnel-detail" style="margin-top:56px;">
-        <p class="funnel-detail-num">01</p>
-        <p class="funnel-detail-name">Primary Data Sources</p>
-        <p class="funnel-detail-stat">70+ authoritative inputs &middot; Refreshed real-time to weekly</p>
-        <p class="funnel-detail-desc">PII, behavioral signals, transaction data, and consumer events from primary sources. Continuously verified. Never scraped or aggregated.</p>
-      </div>
-    </div>
-  </div>
-  <div class="funnel-progress" id="funnel-progress">
-    <div class="funnel-dot active" data-layer="0"></div>
-    <div class="funnel-dot" data-layer="1"></div>
-    <div class="funnel-dot" data-layer="2"></div>
-    <div class="funnel-dot" data-layer="3"></div>
-    <div class="funnel-dot" data-layer="4"></div>
-  </div>
-
-
-</section>
-
-<!-- BRIDGE -->
-<div class="bridge-section" style="text-align:center; padding:56px 48px 0; background:#040A24;">
-  <p style="font-family:var(--mono); font-size:11px; font-weight:500; color:var(--graphite); letter-spacing:.22em; text-transform:uppercase; margin-bottom:8px;">— BELOW THE STACK</p>
-  <div style="width:1px; height:48px; background:linear-gradient(to bottom, #9DA2B3, rgba(221,227,241,.1)); margin:16px auto 0;"></div>
-</div>
-
-<!-- TOF IDENTITY SPINE -->
-<section class="spine-section" style="background:#070F36; padding:80px 48px 120px; text-align:center; border-top:1px solid rgba(221,227,241,.06);">
-  <div style="max-width:960px; margin:0 auto;">
-    <p style="font-family:var(--mono); font-size:11px; font-weight:500; color:var(--graphite); letter-spacing:.22em; text-transform:uppercase; margin-bottom:20px;">— THE FOUNDATION</p>
-    <h2 style="font-family:var(--f); font-size:clamp(40px, 6vw, 72px); font-weight:700; color:var(--cream); letter-spacing:-.03em; line-height:1.0; margin-bottom:12px;">TOF Identity Spine</h2>
-    <p style="font-family:var(--f); font-size:clamp(16px, 2vw, 20px); font-weight:500; color:var(--cream); margin-bottom:8px; letter-spacing:-.01em;">16 identity layers. 98% U.S. population.</p>
-    <p style="font-family:var(--f); font-size:16px; color:#9DA2B3; margin-bottom:56px; line-height:1.7;">Every dimension of a consumer — deterministic, cross-device, refreshed daily.</p>
-    <div class="spine-visual" style="position:relative; max-width:680px; margin:0 auto;">
-      <!-- Center line -->
-      <div style="position:absolute; left:50%; top:0; bottom:0; width:1px; background:rgba(255,255,255,.18); transform:translateX(-50%);"></div>
-      <!-- Nodes -->
-      <div style="display:grid; grid-template-columns:1fr 40px 1fr; gap:12px 0; align-items:center;">
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Consumer PII</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Email</div>
-
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Phone</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Mobile</div>
-
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">MAID</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Auto</div>
-
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Property</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Financial</div>
-
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Behavior</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">SHA256</div>
-
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">B2C Signals</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">B2B Signals</div>
-
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Executive at Home</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Consumer Data</div>
-
-        <div style="text-align:right; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Phone Responder Data</div>
-        <div style="width:6px; height:6px; border-radius:0; background:var(--peri); opacity:.6; margin:0 auto;"></div>
-        <div style="text-align:left; padding:14px 24px; border:1px solid rgba(255,255,255,.16); border-radius:0; font-family:var(--f); font-size:15px; font-weight:600; color:var(--cream); opacity:.8; transition:all .3s;" onmouseover="this.style.opacity='1';this.style.borderColor='var(--peri)'" onmouseout="this.style.opacity='.8';this.style.borderColor='rgba(255,255,255,.16)'">Keyword Custom Audiences</div>
-      </div>
-    </div>
-    <p style="font-family:var(--f); font-size:13px; font-weight:500; color:#9DA2B3; letter-spacing:.04em; text-transform:uppercase; margin-top:40px;">2,175 attributes · 1,633 behavioral signals · Deterministic at every layer</p>
-  </div>
-</section>
-
-<!-- LAYER 1: TOP OF FUNNEL -->
-<section class="data-section" id="layer1" data-layer-num="01">
-  <p class="section-eyebrow ey-peri reveal">01 / TOP OF FUNNEL · IDENTIFY</p>
-  <h2 class="section-h2 reveal">Know who's in market<br>before you spend.</h2>
-  <p class="section-body reveal">The foundation of the <span class="tof-spine">TOF Identity Spine</span>. Person-level identity — not household guesses. 98% of U.S. adults, deterministically matched from 70+ primary sources. Offline-anchored, online-linked, zero inference. The source of truth layer that everything else is built on.</p>
-  <div class="l1-grid reveal">
-    <div class="l1-stat">
-      <p class="l1-num">98%</p>
-      <p class="l1-label">U.S. Population</p>
-    </div>
-    <div class="l1-stat">
-      <p class="l1-num">153M</p>
-      <p class="l1-label">Residential Addresses</p>
-    </div>
-    <div class="l1-stat">
-      <p class="l1-num">97%</p>
-      <p class="l1-label">U.S. Household Financial Coverage</p>
-    </div>
-    <div class="l1-stat">
-      <p class="l1-num">400M+</p>
-      <p class="l1-label">Active Emails + Phones</p>
-    </div>
-    <div class="l1-stat">
-      <p class="l1-num">6B+</p>
-      <p class="l1-label">Device & MAID Pairs</p>
-    </div>
-    <div class="l1-stat">
-      <p class="l1-num">90M+</p>
-      <p class="l1-label">Connected TV Households</p>
-    </div>
-    <div class="l1-stat" style="grid-column: 1 / -1; text-align: center;">
-      <p class="l1-num">1.6T</p>
-      <p class="l1-label">Monthly Consumer Events</p>
+<!-- HERO (centered) -->
+<section class="hero" id="main-content">
+  <div class="hero-content">
+    <p class="eyebrow">TOF / DATA</p>
+    <h1>The data under every audience.</h1>
+    <p class="hero-sub">One identity graph powers both stories: streaming-TV households, research audiences and Intent Signals Plus for advertisers, and the feeds, audiences and enrichment performance teams already run on.</p>
+    <div class="cta-row">
+      <a href="mailto:go@tof.io" class="btn-primary">Talk to the data team</a>
+      <a href="/advertisers" class="text-link">For advertisers →</a>
     </div>
   </div>
 </section>
 
-<!-- LAYER 2: KEYWORD CUSTOM AUDIENCES -->
-<section class="data-section layer-mid" id="layer2" data-layer-num="02">
-  <p class="section-eyebrow ey-blue reveal">02 / MIDDLE FUNNEL · REACH</p>
-  <h2 class="section-h2 reveal">Built from real<br>search behavior.</h2>
-  <p class="reveal" style="font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; margin-bottom:24px; color:var(--peri);">What they search. When they search it. Delivered daily.</p>
-  <div class="l2-header reveal">
-    <div>
-      <p class="l2-stat-num">100+</p>
-      <p class="l2-stat-label">Daily Keyword Audience Feeds</p>
-    </div>
-    <p class="section-body" style="margin-bottom:0;">Custom keyword audiences built from real consumer search behavior — across every vertical, every intent signal, at any volume. Refreshed daily. Delivered directly to your DSP for programmatic activation, or activated via email, SMS, and direct mail through the TOF Command Center. Pre-built feeds available or request a custom feed for any keyword set.</p>
+<!-- STATS (centered) -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <p class="stat-num">98%</p>
+    <p class="stat-label">U.S. coverage</p>
   </div>
-  <div class="l2-ticker-wrap reveal">
-    <div class="l2-ticker">
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Health Insurance</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Tax Debt</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Home Security</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Solar</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Reverse Mortgage</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Auto Loans</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Firearms &amp; Outdoor</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Debt Relief</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Mobile IV Therapy</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">GLP-1 / Weight Loss</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Solar Cancellation</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">SSDI</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Timeshare Exit</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Hearing Aids</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Passport Renewal</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Direct Mail Services</span><span class="l2-feed-tag">Live</span></div>
-      <!-- Duplicate for seamless loop -->
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Health Insurance</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Tax Debt</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Home Security</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Solar</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Reverse Mortgage</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Auto Loans</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Firearms &amp; Outdoor</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Debt Relief</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Mobile IV Therapy</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">GLP-1 / Weight Loss</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Solar Cancellation</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">SSDI</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Timeshare Exit</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Hearing Aids</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Passport Renewal</span><span class="l2-feed-tag">Live</span></div>
-      <div class="l2-ticker-item"><span class="l2-pulse"></span><span class="l2-feed-name">Direct Mail Services</span><span class="l2-feed-tag">Live</span></div>
-    </div>
+  <div class="stat-item">
+    <p class="stat-num">50K+</p>
+    <p class="stat-label">Signal topics</p>
   </div>
-  <p class="reveal" style="font-family:var(--mono);font-size:11px;color:#9DA2B3;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-top:24px;">Built for your vertical · Delivered to your DSP daily</p>
-  <div class="l2-custom reveal">
-    Need a custom feed? <a href="#" data-open-form>Talk to us</a>
-  </div>
-</section>
-
-<!-- LAYER 3: PHONE RESPONDER BEHAVIORAL SIGNALS -->
-<section class="data-section layer-deep" id="layer3" data-layer-num="03">
-  <p class="section-eyebrow ey-coral reveal">03 / BOTTOM FUNNEL · CONVERT</p>
-  <h2 class="section-h2 reveal">The closest signal to a buying decision.</h2>
-  <p class="reveal" style="font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; margin-bottom:24px; color:var(--graphite);">Consumer generated intent. Delivered in real time.</p>
-  <p class="section-body reveal">Consumers at the exact moment of buying decision — identified, verified, and activated exclusively through the <span class="tof-spine">TOF Identity Spine</span>. Every phone responder signal is enriched against our identity core before delivery. What you receive isn't raw data — it's deterministic, identity-resolved, and ready to activate.</p>
-  <div class="l3-stat-block reveal">
-    <p class="l3-big-stat" data-count-target="70">70+</p>
-    <p class="l3-big-label">Phone Responder Verticals</p>
-  </div>
-  <div class="verticals-wrap reveal">
-    <span class="vpill">Health Insurance (ACA/U65)</span>
-    <span class="vpill">Medicare Advantage</span>
-    <span class="vpill">Auto Insurance</span>
-    <span class="vpill">Final Expense</span>
-    <span class="vpill">Home Services — Windows</span>
-    <span class="vpill">Home Services — HVAC</span>
-    <span class="vpill">Home Services — Plumbing</span>
-    <span class="vpill">Home Services — Roofing</span>
-    <span class="vpill">Home Services — Solar</span>
-    <span class="vpill">Debt Relief</span>
-    <span class="vpill">Mortgage</span>
-    <span class="vpill more">+ 60 more verticals</span>
-  </div>
-  <div class="l3-close reveal">
-    <p class="l3-exclusive-tag">Exclusive access</p>
-    <p class="l3-close-headline">The data your competitors don't have access to.</p>
-    <p class="l3-close-sub"><span style="color:var(--navy); font-weight:700;">Real-time consumer-generated intent</span> — delivered in real time. Direct TOF partnership only.</p>
-    <a href="#" class="btn-coral" data-open-form style="font-size:14px;padding:16px 48px;">Talk to us</a>
-  </div>
-</section>
-
-
-<!-- PARTNERS -->
-<div style="padding:60px 48px;text-align:center;background:#040A24;border-top:1px solid rgba(221,227,241,.06);">
-  <p style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6E7180;margin-bottom:32px;">Trusted by data-driven teams</p>
-  <div style="display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap;">
-    <img src="retreaver-logo.svg" alt="Retreaver" height="16" style="opacity:.4;filter:brightness(0) invert(1);">
-    <img src="kaliper-logo-white.svg" alt="Kaliper" height="36" style="opacity:.4;">
-    <img src="bossleads-logo-h.svg" alt="Boss Leads" height="42" style="opacity:.4;filter:brightness(0) invert(1);">
-    <img src="tdtm-logo.png" alt="TDTM" height="44" style="opacity:.4;filter:brightness(0) invert(1);">
-    <img src="HQ logo.png" alt="HQ" height="38" style="opacity:.4;filter:brightness(0) invert(1);">
+  <div class="stat-item">
+    <p class="stat-num">400M+</p>
+    <p class="stat-label">Active emails and phones</p>
   </div>
 </div>
 
-<!-- CTA -->
+<!-- 01 IDENTITY GRAPH (header left) -->
+<section class="zz">
+  <div class="zz-layout">
+    <div class="zz-head reveal">
+      <p class="sec-eyebrow">01 / THE IDENTITY GRAPH</p>
+      <h2 class="sec-h2">One graph under everything we deliver.</h2>
+      <p>The TOF Identity Spine resolves people, households and signals into one 16-layer identity graph with 98% U.S. coverage. Every audience and feed on this page is built on it.</p>
+      <p class="head-link"><a href="/the-spine" class="text-link">How the Spine works →</a></p>
+    </div>
+    <div class="zz-body cards">
+      <div class="feed-card reveal">
+        <p class="feed-tag">Person match</p>
+        <h3>Exact identifiers only</h3>
+        <p>A record is matched to a person on an exact email address, phone number or postal address. Nothing else is called an exact match.</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Household and device links</p>
+        <h3>Confidence-scored, so you control quality</h3>
+        <p>Every person-to-household and household-to-TV link carries a confidence score. You decide where to draw the line: tight for precision, wider for reach.</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Labeling</p>
+        <h3>Observed or modeled, with its refresh</h3>
+        <p>Every attribute is labeled observed (recorded directly) or modeled (predicted from other data), and carries how often it refreshes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 TOP OF FUNNEL (header right) -->
+<section class="zz alt flip">
+  <div class="zz-layout">
+    <div class="zz-head reveal">
+      <p class="sec-eyebrow">02 / TOP OF FUNNEL</p>
+      <h2 class="sec-h2">Households, at streaming-TV scale.</h2>
+      <p>Reach built for the biggest screen in the house, sold to advertisers, agencies and ad platforms. Every advertiser program is measured against a holdout group that sees no ads.</p>
+    </div>
+    <div class="zz-body cards">
+      <div class="feed-card reveal">
+        <p class="feed-tag">Streaming TV</p>
+        <h3>Streaming-TV household audiences</h3>
+        <p>Households that match your buyer, built on IAB audience segments refreshed weekly and daily research signals, reached on the major streaming-TV devices through the DSP you already buy through.</p>
+        <p class="card-meta">Household level · IAB weekly · Signals daily · Any DSP</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Research audiences</p>
+        <h3>Research audiences</h3>
+        <p>People researching a brand, a model or a category, refreshed daily. Large enough to run on streaming TV and digital video, alongside household audiences.</p>
+        <p class="card-meta">Brand · Model · Category · Last 7 days</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">For ad platforms</p>
+        <h3>Curated deals and marketplace segments</h3>
+        <p>TOF segments packaged as curated deals for your buyers, or listed in your marketplace next to the segments they already use.</p>
+        <p class="card-meta">Curated deals · Marketplace segments</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Identity license</p>
+        <h3>License the identity graph</h3>
+        <p>Resolve the people and households in your own data against TOF identity, under one license.</p>
+        <p class="card-meta">Identity licensing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 BOTTOM OF FUNNEL (header left) -->
+<section class="zz">
+  <div class="zz-layout">
+    <div class="zz-head reveal">
+      <p class="sec-eyebrow">03 / BOTTOM OF FUNNEL</p>
+      <h2 class="sec-h2">The people shopping right now.</h2>
+      <p>Built for timing, not reach. Streaming TV runs on households and research audiences; Intent Signals Plus goes to the channels that act fast.</p>
+    </div>
+    <div class="zz-body cards">
+      <div class="feed-card reveal">
+        <p class="feed-tag">Right now</p>
+        <h3>Intent Signals Plus</h3>
+        <p>People showing interest in a category right now. Advertisers send it to the channels that act fast: the call center, email, direct mail, social and search audiences, and retargeting. Performance teams take it as daily feeds by service vertical. It is built for speed, not streaming-TV scale.</p>
+        <p class="card-meta">Advertisers: call center · Email · Direct mail · Social · Search · Retargeting<br>Performance: feeds by service vertical</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Customer-file activation</p>
+        <h3>Your customers, flagged when they shop again</h3>
+        <p>Send us your customer file. We match it on exact identifiers and flag the people who start shopping your category again, so you reach them before a competitor does.</p>
+        <p class="card-meta">Exact match · Retention · Win-back</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PERFORMANCE MARKETING (header right) -->
+<section class="zz alt flip">
+  <div class="zz-layout">
+    <div class="zz-head reveal">
+      <p class="sec-eyebrow">04 / PERFORMANCE MARKETING</p>
+      <h2 class="sec-h2">Also powering performance marketing.</h2>
+      <p>Lead generation, pay-per-call, affiliate and programmatic teams run on the same graph: Intent Signals Plus feeds by service vertical (above), plus the products below.</p>
+    </div>
+    <div class="zz-body cards">
+      <div class="feed-card reveal">
+        <p class="feed-tag">Audiences</p>
+        <h3>Keyword Custom Audiences (KCA)</h3>
+        <p>Audiences built from observed search behavior on the keywords you choose, refreshed daily and delivered to the channels you already buy.</p>
+        <p class="card-meta">Programmatic · CTV / OTT · Display · Native</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Enrichment</p>
+        <h3>Data feeds and enrichment</h3>
+        <p>Append identity and signals to the records you already hold, or take recurring feeds into your systems. People are matched on email, phone or postal address.</p>
+        <p class="card-meta">Real-time API · Snowflake · Flat file</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Reactivation</p>
+        <h3>Data reactivation</h3>
+        <p>Put aged inventory and prior pulls back to work: re-verify ownership, refresh contact information and add fresh signals to the lists you have already worked.</p>
+        <p class="card-meta">Aged inventory · Prior pulls</p>
+      </div>
+      <div class="feed-card reveal">
+        <p class="feed-tag">Website visitors</p>
+        <h3>Spine Pixel</h3>
+        <p>Resolve the visitors you already pay for against the identity graph, scrubbed against suppression before delivery.</p>
+        <p class="card-link"><a href="/pixel" class="text-link">See the Spine Pixel →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 BY THE NUMBERS (centered) -->
+<section class="data-section">
+  <p class="sec-eyebrow reveal">05 / BY THE NUMBERS</p>
+  <h2 class="sec-h2 reveal">The graph, by the numbers.</h2>
+  <p class="data-intro reveal">What sits behind every audience and feed TOF delivers, and how fresh each one is.</p>
+  <div class="data-grid reveal">
+    <div class="data-stat">
+      <p class="data-stat-num">98%</p>
+      <p class="data-stat-label">U.S. coverage</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">16-layer</p>
+      <p class="data-stat-label">Identity graph</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">50K+</p>
+      <p class="data-stat-label">Signal topics</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">1.6T</p>
+      <p class="data-stat-label">Monthly consumer events</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">6B+</p>
+      <p class="data-stat-label">Device &amp; mobile ID pairs</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">90M+</p>
+      <p class="data-stat-label">Connected-TV households</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">97%</p>
+      <p class="data-stat-label">U.S. household financial coverage</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">400M+</p>
+      <p class="data-stat-label">Active emails and phones</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">2,175</p>
+      <p class="data-stat-label">Attributes</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">1,633</p>
+      <p class="data-stat-label">Behavioral signals</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">70+</p>
+      <p class="data-stat-label">Data sources</p>
+    </div>
+    <div class="data-stat">
+      <p class="data-stat-num">100+</p>
+      <p class="data-stat-label">Daily keyword audience feeds</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 DELIVERY (header right) -->
+<section class="zz alt flip">
+  <div class="zz-layout">
+    <div class="zz-head reveal">
+      <p class="sec-eyebrow">06 / DELIVERY</p>
+      <h2 class="sec-h2">Into the stack you already run.</h2>
+      <p>No new buying tool, no new seat. Audiences and feeds go to the channels and systems your team already uses.</p>
+    </div>
+    <div class="zz-body">
+      <div class="pill-group reveal">
+        <p class="pill-group-label">Channels</p>
+        <div class="pills">
+          <span class="pill">Streaming TV</span>
+          <span class="pill">CTV / OTT</span>
+          <span class="pill">Programmatic</span>
+          <span class="pill">Display</span>
+          <span class="pill">Native</span>
+          <span class="pill">Social</span>
+          <span class="pill">Search</span>
+          <span class="pill">Email</span>
+          <span class="pill">SMS</span>
+          <span class="pill">Direct Mail</span>
+          <span class="pill">Call Center</span>
+        </div>
+      </div>
+      <div class="pill-group reveal">
+        <p class="pill-group-label">Delivery</p>
+        <div class="pills">
+          <span class="pill">Any DSP</span>
+          <span class="pill">API</span>
+          <span class="pill">Snowflake</span>
+          <span class="pill">Flat File</span>
+          <span class="pill">Curated Deals</span>
+          <span class="pill">Marketplace Segments</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP (centered) -->
+<section class="trust">
+  <div class="trust-inner reveal">
+    <p class="trust-line">Ready for your privacy review.</p>
+    <p class="trust-sub">Source categories, how records are matched, what every source has to show us and the lines we don't cross. Written for counsel and procurement.</p>
+    <a href="/data-handling" class="text-link">Read how TOF handles data →</a>
+  </div>
+</section>
+
+<!-- CTA BAND (centered) -->
 <section class="cta-section">
-  <p class="cta-eyebrow reveal">See under the hood</p>
-  <h2 class="cta-h2 reveal">See what the full funnel<br>looks like.</h2>
-  <p class="cta-body reveal">Tell us your vertical, your channel, and your use case. We'll show you which layers of the <span class="tof-spine">TOF Identity Spine</span> are right for you.</p>
-  <a href="#" class="btn-coral reveal" data-open-form>Talk to us</a>
+  <p class="sec-eyebrow reveal">07 / GET STARTED</p>
+  <h2 class="sec-h2 reveal">See what the data finds in your market.</h2>
+  <p class="cta-sub reveal">Tell us your category, your markets or your channel. We will come back with what we find there.</p>
+  <a href="mailto:go@tof.io" class="btn-primary reveal">Talk to the data team</a>
 </section>
 
 <!-- FOOTER -->
@@ -1148,229 +569,64 @@
   <span class="footer-right">© 2026 TOF — All rights reserved.</span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script>
-  const lenis = new Lenis({
-    duration: 0.6,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    wheelMultiplier: 1.4,
-    touchMultiplier: 2,
-    infinite: false,
-  });
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
-</script>
-<script>
-  const ro = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      ro.unobserve(e.target);
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-  // ── SCROLL-DRIVEN FUNNEL (GSAP ScrollTrigger) ──
-  gsap.registerPlugin(ScrollTrigger);
-  lenis.on('scroll', ScrollTrigger.update);
-
-  const dataHero = document.querySelector('.data-hero');
-
-  if (window.matchMedia('(min-width: 901px)').matches) {
-    ScrollTrigger.create({
-      trigger: dataHero,
-      start: 'top top',
-      end: '+=200%',
-      pin: true,
-      scrub: 1,
-      onUpdate: (self) => {
-        const progress = self.progress;
-        if (progress < 0.33) window.setLayer(0);
-        else if (progress < 0.66) window.setLayer(1);
-        else window.setLayer(2);
-      }
-    });
-  }
-</script>
-
 <!-- SLIDE-IN FORM PANEL -->
 <div class="form-panel-overlay" id="form-panel-overlay"></div>
-<div class="form-panel" id="form-panel">
+<div class="form-panel" id="form-panel" role="dialog" aria-modal="true" aria-label="Talk to the data team">
   <button class="form-panel-close" id="form-panel-close" aria-label="Close">×</button>
   <h3>Talk to the<br>data team.</h3>
-  <p class="panel-sub">Tell us your use case. We'll show you what TOF looks like in your channel.</p>
+  <p class="panel-sub">Tell us your category, your markets or your channel. We'll show you what the data finds there.</p>
   <form class="form" action="https://formspree.io/f/xpqojbny" method="POST">
-    <input type="hidden" name="_next" value="https://tof.io">
-    <input type="hidden" name="_subject" value="New TOF Inquiry">
+    <input type="hidden" name="_next" value="https://tof.io/data">
+    <input type="hidden" name="_subject" value="New TOF Inquiry — Data">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" aria-hidden="true">
     <div class="form-row">
-      <div><label for="d-panel-name" class="sr-only">Your name</label><input type="text" id="d-panel-name" name="name" placeholder="Your name" required autocomplete="name"></div>
-      <div><label for="d-panel-email" class="sr-only">Work email</label><input type="email" id="d-panel-email" name="email" placeholder="Work email" required autocomplete="email"></div>
+      <div><label for="data-name" class="sr-only">Your name</label><input type="text" id="data-name" name="name" placeholder="Your name" required autocomplete="name"></div>
+      <div><label for="data-email" class="sr-only">Work email</label><input type="email" id="data-email" name="email" placeholder="Work email" required autocomplete="email"></div>
     </div>
-    <label for="d-panel-company" class="sr-only">Company</label><input type="text" id="d-panel-company" name="company" placeholder="Company" autocomplete="organization">
-    <label for="d-panel-challenge" class="sr-only">What are you trying to solve?</label><input type="text" id="d-panel-challenge" name="challenge" placeholder="What are you trying to solve?">
-    <button type="submit" class="form-submit">Talk to us</button>
-    <p style="font-family:var(--mono);font-size:10px;color:#6E7180;letter-spacing:.06em;margin-top:10px;text-align:center;">We'll respond within 24 hours.</p>
+    <label for="data-company" class="sr-only">Company</label><input type="text" id="data-company" name="company" placeholder="Company" autocomplete="organization">
+    <label for="data-challenge" class="sr-only">Your category, markets or channel</label><input type="text" id="data-challenge" name="challenge" placeholder="Your category, markets or channel">
+    <button type="submit" class="form-submit">Talk to the data team</button>
+    <p class="form-note">We'll respond within 24 hours.</p>
   </form>
-  <p class="panel-trust">Trusted by the biggest brands in performance marketing</p>
 </div>
 
+<!-- SCRIPTS -->
 <script>
+  // ── REVEALS (no library dependency: content always becomes visible) ──
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+    const ro = new IntersectionObserver(entries => { entries.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); ro.unobserve(e.target); }); }, { threshold: 0.1 });
+    els.forEach(el => ro.observe(el));
+  })();
+
   // ── MOBILE NAV ──
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobile-nav');
-  const mobileLinks = mobileNav.querySelectorAll('a');
   hamburger.addEventListener('click', () => {
-    const isOpen = hamburger.classList.toggle('open');
+    hamburger.classList.toggle('open');
     mobileNav.classList.toggle('open');
-    if (isOpen) {
-      gsap.fromTo(mobileLinks, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power3.out', delay: 0.15 });
-      lenis.stop();
-    } else {
-      gsap.to(mobileLinks, { opacity: 0, y: 20, duration: 0.25 });
-      lenis.start();
+  });
+
+  // ── SLIDE-IN FORM PANEL ──
+  const panelOverlay = document.getElementById('form-panel-overlay');
+  const panel = document.getElementById('form-panel');
+  const panelClose = document.getElementById('form-panel-close');
+  let panelTrigger = null;
+  function openPanel() { panelTrigger = document.activeElement; mobileNav.classList.remove('open'); hamburger.classList.remove('open'); panelOverlay.classList.add('open'); panel.classList.add('open'); const fi = panel.querySelector('input[name="name"]'); if (fi) setTimeout(() => fi.focus(), 100); }
+  function closePanel() { panelOverlay.classList.remove('open'); panel.classList.remove('open'); if (panelTrigger) panelTrigger.focus(); }
+  document.querySelectorAll('[data-open-form]').forEach(btn => { btn.addEventListener('click', e => { e.preventDefault(); openPanel(); }); });
+  panelClose.addEventListener('click', closePanel);
+  panelOverlay.addEventListener('click', closePanel);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePanel();
+    if (e.key === 'Tab' && panel.classList.contains('open')) {
+      const focusable = panel.querySelectorAll('input:not([type="hidden"]):not([tabindex="-1"]), button, a[href]');
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  mobileLinks.forEach(link => {
-    if (link.getAttribute('href').startsWith('#')) {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-        gsap.to(mobileLinks, { opacity: 0, y: 20, duration: 0.2 });
-        lenis.start();
-      });
-    }
-  });
-
-  // Magnetic bounce removed — enterprise CTAs stay static
-
-</script>
-
-<script>
-// ── SVG FUNNEL LAYER CONTROL ──
-let currentLayer = -1;
-const funnelDetail = document.querySelector('.funnel-detail');
-const funnelProgress = document.getElementById('funnel-progress');
-
-window.setLayer = function(index) {
-  if (index === currentLayer) return;
-  currentLayer = index;
-
-  const layers = document.querySelectorAll('.funnel-layer');
-  const dots = document.querySelectorAll('.funnel-dot');
-
-  layers.forEach((l, i) => l.classList.toggle('active', i === index));
-  dots.forEach((d, i) => d.classList.toggle('active', i === index));
-
-  // Crossfade detail panel
-  const layerData = [
-    { num: '01', name: 'Primary Data Sources', stat: '70+ authoritative inputs \u00b7 Refreshed real-time to weekly', desc: 'PII, behavioral signals, transaction data, and consumer events from primary sources. Continuously verified. Never scraped or aggregated.', color: '#FFFFFF' },
-    { num: '02', name: 'TOF Identity Spine', stat: '16 deterministic layers \u00b7 98% U.S. adult coverage', desc: 'Cross-device, cross-channel identity resolution. Person-level matching across every signal. The foundation every other layer runs on.', color: '#FFFFFF' },
-    { num: '03', name: 'Data Products', stat: 'Phone Responder \u00b7 Keyword Custom Audiences \u00b7 B2C \u00b7 B2B Signals', desc: 'Packaged data offerings built on the Spine. Phone Responder Data for 70+ verticals, KCA built from real consumer search, and 9,400+ consumer signals across 26 categories.', color: '#FFFFFF' },
-    { num: '04', name: 'Channel Activation', stat: 'API \u00b7 Snowflake \u00b7 Flat file \u00b7 Direct integration', desc: 'Deterministic audiences delivered to every major DSP, walled garden, CRM, and custom endpoint. Production-ready integration to your existing stack.', color: '#FFFFFF' },
-    { num: '05', name: 'Talk Data To Me', stat: 'Natural language interface \u00b7 Build audiences \u00b7 Real-time activation', desc: 'The conversational layer for the TOF Identity Spine. Build audiences, configure identity resolution pixels, set up real-time ping-post, and subscribe to data plans \u2014 all through chat. Coming soon.', color: '#FFFFFF' }
-  ];
-  const d = layerData[index];
-
-  gsap.to(funnelDetail, { opacity: 0, y: 8, duration: 0.15, ease: 'power2.in', onComplete: () => {
-    const num = document.querySelector('.funnel-detail-num');
-    const name = document.querySelector('.funnel-detail-name');
-    const stat = document.querySelector('.funnel-detail-stat');
-    const desc = document.querySelector('.funnel-detail-desc');
-    if (num) { num.textContent = d.num; num.style.color = d.color; }
-    if (name) name.textContent = d.name;
-    if (stat) stat.textContent = d.stat;
-    if (desc) desc.textContent = d.desc;
-    gsap.to(funnelDetail, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
-  }});
-};
-
-// Show/hide progress dots when pinned
-if (funnelProgress && window.matchMedia('(min-width: 901px)').matches) {
-  ScrollTrigger.create({
-    trigger: document.querySelector('.data-hero'),
-    start: 'top top',
-    end: '+=200%',
-    onEnter: () => funnelProgress.classList.add('visible'),
-    onLeave: () => funnelProgress.classList.remove('visible'),
-    onEnterBack: () => funnelProgress.classList.add('visible'),
-    onLeaveBack: () => funnelProgress.classList.remove('visible'),
-  });
-}
-
-window.setLayer(0);
-
-// ── LAYER 3 STAT COUNTER ──
-const l3Stat = document.querySelector('.l3-big-stat');
-if (l3Stat) {
-  const l3Obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      l3Obs.unobserve(l3Stat);
-      const obj = { val: 0 };
-      gsap.to(obj, {
-        val: 70,
-        duration: 2,
-        ease: 'power2.out',
-        onUpdate() { l3Stat.textContent = Math.round(obj.val) + '+'; },
-        onComplete() { l3Stat.textContent = '70+'; }
-      });
-    });
-  }, { threshold: 0.3 });
-  l3Obs.observe(l3Stat);
-}
-
-// ── HOVER + TAP LISTENERS FOR SVG LAYERS ──
-document.querySelectorAll('.funnel-layer').forEach((l, i) => {
-  l.addEventListener('mouseenter', () => window.setLayer(i));
-  l.addEventListener('click', () => window.setLayer(i));
-  l.style.cursor = 'pointer';
-});
-
-// ── MOBILE: TAP FUNNEL DETAIL TO CYCLE LAYERS ──
-if (window.matchMedia('(max-width: 900px)').matches && funnelDetail) {
-  funnelDetail.style.cursor = 'pointer';
-  funnelDetail.addEventListener('click', () => {
-    const next = (currentLayer + 1) % 5;
-    window.setLayer(next);
-  });
-}
-
-// ── MOBILE: TAP DOTS TO SWITCH LAYERS ──
-document.querySelectorAll('.funnel-dot').forEach((dot, i) => {
-  dot.addEventListener('click', () => window.setLayer(i));
-  dot.style.cursor = 'pointer';
-});
-
-// ── SLIDE-IN FORM PANEL ──
-const panelOverlay = document.getElementById('form-panel-overlay');
-const panel = document.getElementById('form-panel');
-const panelClose = document.getElementById('form-panel-close');
-let panelTrigger = null;
-panel.setAttribute('role', 'dialog');
-panel.setAttribute('aria-modal', 'true');
-function openPanel() { panelTrigger = document.activeElement; panelOverlay.classList.add('open'); panel.classList.add('open'); if (typeof lenis !== 'undefined') lenis.stop(); const fi = panel.querySelector('input[name="name"]'); if (fi) setTimeout(() => fi.focus(), 100); }
-function closePanel() { panelOverlay.classList.remove('open'); panel.classList.remove('open'); if (typeof lenis !== 'undefined') lenis.start(); if (panelTrigger) panelTrigger.focus(); }
-document.querySelectorAll('[data-open-form]').forEach(btn => {
-  btn.addEventListener('click', e => { e.preventDefault(); openPanel(); });
-});
-panelClose.addEventListener('click', closePanel);
-panelOverlay.addEventListener('click', closePanel);
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closePanel();
-  if (e.key === 'Tab' && panel.classList.contains('open')) {
-    const focusable = panel.querySelectorAll('input:not([type="hidden"]):not([tabindex="-1"]), button, a[href]');
-    const first = focusable[0], last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-});
 </script>
 
 </body>
