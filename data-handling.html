@@ -38,19 +38,6 @@
   html { scroll-behavior: auto; }
   body { font-family: var(--f); background: var(--navy); color: var(--cream); -webkit-font-smoothing: antialiased; }
 
-  /* ── ANNOUNCEMENT BAR ── */
-  .ann-bar { position: relative; z-index: 101; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 11px 24px; background: #020611; border-bottom: 1px solid rgba(255,255,255,.06); text-decoration: none; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); transition: background .2s; }
-  .ann-bar:hover { background: #04081a; }
-  .ann-bar:hover .ann-arrow { transform: translateX(4px); }
-  .ann-badge { background: var(--peri); color: var(--navy); padding: 3px 8px; font-weight: 600; letter-spacing: .22em; font-size: 9px; border-radius: 1px; }
-  .ann-text { color: var(--peri); font-weight: 500; }
-  .ann-arrow { color: var(--coral); font-weight: 600; font-size: 13px; transition: transform .2s; }
-  .ann-text-mobile { display: none; }
-  @media (max-width: 700px) {
-    .ann-bar { padding: 10px 14px; gap: 10px; font-size: 10px; letter-spacing: .1em; }
-    .ann-text { display: none; }
-    .ann-text-mobile { display: inline; color: var(--peri); font-weight: 500; }
-  }
 
   /* ── NAV ── */
   nav { position: sticky; top: 0; z-index: 100; background: #070F36; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; box-shadow: none; border-bottom: 1px solid rgba(221,227,241,.1); }
@@ -229,13 +216,6 @@
 
 <a href="#main-content" class="sr-only" style="position:absolute;top:-100px;left:0;background:var(--coral);color:var(--navy);padding:8px 16px;z-index:99999;font-size:14px;text-decoration:none;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Skip to content</a>
 
-<!-- ANNOUNCEMENT BAR -->
-<a href="/tdtm" class="ann-bar">
-  <span class="ann-badge">NEW</span>
-  <span class="ann-text">[TDTM] · TALK DATA TO ME · COMING SOON</span>
-  <span class="ann-text-mobile">[TDTM] · COMING SOON</span>
-  <span class="ann-arrow">→</span>
-</a>
 
 <!-- NAV -->
 <nav>
