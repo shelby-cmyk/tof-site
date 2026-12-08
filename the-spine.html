@@ -55,6 +55,7 @@
   .nav-logo img { height: 48px; width: auto; display: block; }
   .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a { font-size: 13px; color: var(--cream); text-decoration: none; letter-spacing: .12em; transition: color .2s, border-color .2s; font-weight: 500; padding-bottom: 4px; border-bottom: 2px solid transparent; text-transform: uppercase; }
+  @media (max-width: 1100px) { .nav-links { gap: 20px; } .nav-links a { letter-spacing: .06em; white-space: nowrap; } }
   .nav-links a:hover { color: var(--coral); border-bottom-color: var(--coral); }
   .nav-links a.active, .nav-links a[style] { border-bottom-color: var(--peri) !important; }
   .nav-cta { font-size: 13px; font-weight: 600; padding: 12px 28px; border-radius: 2px; background: var(--coral); color: var(--navy); text-decoration: none; transition: opacity .2s; letter-spacing: .04em; margin-left: 16px; text-transform: uppercase; }
@@ -133,7 +134,7 @@
   footer { padding: 22px 48px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(7,15,54,.08); flex-wrap: wrap; gap: 16px; position: relative; overflow: hidden; z-index: 101; }
   footer > * { position: relative; z-index: 1; }
   .footer-logo img { height: 13px; width: auto; }
-  .footer-links { display: flex; gap: 24px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
   .footer-links a { font-size: 11px; color: #9DA2B3; text-decoration: none; transition: color .2s; }
   .footer-links a:hover { color: #6E7180; }
   .footer-right { font-size: 11px; color: #9DA2B3; }
@@ -203,6 +204,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
+    <li><a href="/advertisers">Advertisers</a></li>
     <li><a href="/use-cases">Use Cases</a></li>
     <li><a href="/data">Data</a></li>
     <li><a href="/the-spine" style="color:var(--peri);">The Spine</a></li>
@@ -215,6 +217,7 @@
 <!-- MOBILE NAV -->
 <div class="mobile-nav-overlay" id="mobile-nav">
   <a href="/">Home</a>
+  <a href="/advertisers">Advertisers</a>
   <a href="/use-cases">Use Cases</a>
   <a href="/data">Data</a>
   <a href="/the-spine">The Spine</a>
@@ -452,6 +455,7 @@
   </a>
   <div class="footer-links">
     <a href="/privacy">Privacy policy</a>
+    <a href="/data-handling">Data handling</a>
     <a href="/terms">Terms of service</a>
     <a href="https://my.tof.io" target="_blank">Client portal</a>
     <a href="mailto:go@tof.io">go@tof.io</a>
